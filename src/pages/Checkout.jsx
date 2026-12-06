@@ -14,54 +14,57 @@ export default function Checkout({ cart, updateQty, removeItem }) {
   const startCheckout = async (items) => {
     setCheckoutError("");
     setIsCheckingOut(true);
+    
 
-    try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: email.trim(),
-          items: items.map(({ id, qty }) => ({ id, qty })),
-        }),
-      });
-      const responseText = await response.text();
-      if (!responseText.trim()) {
-        throw new Error(
-          `Checkout API returned an empty response (HTTP ${response.status}). Stop the old dev server and run npm.cmd run dev.`
-        );
-      }
+    
+      window.location.href=`https://buy.stripe.com/test_cNi00j7cL5gP0563nI28800?prefilled_amount=${totalAmount*100}`
+      // const response = await fetch("/api/checkout", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify({
+      //     email: email.trim(),
+      //     items: items.map(({ id, qty }) => ({ id, qty })),
+      //   }),
+      // });
+      // const responseText = await response.text();
+      // if (!responseText.trim()) {
+      //   throw new Error(
+      //     `Checkout API returned an empty response (HTTP ${response.status}). Stop the old dev server and run npm.cmd run dev.`
+      //   );
+      // }
 
-      let result;
-      try {
-        result = JSON.parse(responseText);
-      } catch {
-        throw new Error(
-          `Checkout API returned an invalid response (HTTP ${response.status}). Restart with npm.cmd run dev and use the URL it prints.`
-        );
-      }
+      // let result;
+      // try {
+      //   result = JSON.parse(responseText);
+      // } catch {
+      //   throw new Error(
+      //     `Checkout API returned an invalid response (HTTP ${response.status}). Restart with npm.cmd run dev and use the URL it prints.`
+      //   );
+      // }
 
-      if (!result || typeof result !== "object" || Array.isArray(result)) {
-        throw new Error("Checkout API returned an invalid JSON response.");
-      }
-      if (!response.ok) {
-        throw new Error(result.error || "Unable to start checkout.");
-      }
-      if (typeof result.url !== "string") {
-        throw new Error("Checkout did not return a Stripe URL.");
-      }
+    //   if (!result || typeof result !== "object" || Array.isArray(result)) {
+    //     throw new Error("Checkout API returned an invalid JSON response.");
+    //   }
+    //   if (!response.ok) {
+    //     throw new Error(result.error || "Unable to start checkout.");
+    //   }
+    //   if (typeof result.url !== "string") {
+    //     throw new Error("Checkout did not return a Stripe URL.");
+    //   }
 
-      window.location.assign(result.url);
-    } catch (error) {
-      setCheckoutError(
-        error instanceof TypeError
-          ? "Unable to reach the checkout API. Run npm.cmd run dev and use the URL it prints."
-          : error instanceof Error
-            ? error.message
-            : "Unable to start checkout."
-      );
-      setIsCheckingOut(false);
+    //   window.location.assign(result.url);
+    // } catch (error) {
+    //   setCheckoutError(
+    //     error instanceof TypeError
+    //       ? "Unable to reach the checkout API. Run npm.cmd run dev and use the URL it prints."
+    //       : error instanceof Error
+    //         ? error.message
+    //         : "Unable to start checkout."
+    //   );
+    //   setIsCheckingOut(false);
+    // }
+  // };
     }
-  };
 
   if (cart.length === 0) {
     return (

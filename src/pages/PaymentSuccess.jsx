@@ -7,65 +7,65 @@ export default function PaymentSuccess() {
   const sessionId = searchParams.get("session_id");
   const [verification, setVerification] = useState({ status: "loading" });
 
-  useEffect(() => {
-    let active = true;
+  // useEffect(() => {
+  //   let active = true;
 
-    const verifyPayment = async () => {
-      if (!sessionId) {
-        setVerification({
-          status: "error",
-          message: "No Stripe checkout session was provided.",
-        });
-        return;
-      }
+  //   const verifyPayment = async () => {
+  //     if (!sessionId) {
+  //       setVerification({
+  //         status: "error",
+  //         message: "No Stripe checkout session was provided.",
+  //       });
+  //       return;
+  //     }
 
-      try {
-        const response = await fetch(
-          `/api/checkout/session/${encodeURIComponent(sessionId)}`
-        );
-        const responseText = await response.text();
-        if (!responseText.trim()) {
-          throw new Error("The payment verification service returned no response.");
-        }
+  //     try {
+  //       const response = await fetch(
+  //         `/api/checkout/session/${encodeURIComponent(sessionId)}`
+  //       );
+  //       const responseText = await response.text();
+  //       if (!responseText.trim()) {
+  //         throw new Error("The payment verification service returned no response.");
+  //       }
 
-        let result;
-        try {
-          result = JSON.parse(responseText);
-        } catch {
-          throw new Error("The payment verification service returned an invalid response.");
-        }
+  //       let result;
+  //       try {
+  //         result = JSON.parse(responseText);
+  //       } catch {
+  //         throw new Error("The payment verification service returned an invalid response.");
+  //       }
 
-        if (!response.ok) {
-          throw new Error(result.error || "Unable to verify this payment.");
-        }
+  //       if (!response.ok) {
+  //         throw new Error(result.error || "Unable to verify this payment.");
+  //       }
 
-        if (!active) return;
-        if (result.paymentStatus !== "paid") {
-          setVerification({
-            status: "unpaid",
-            message: "Stripe has not confirmed this payment yet.",
-          });
-          return;
-        }
+  //       if (!active) return;
+  //       if (result.paymentStatus !== "paid") {
+  //         setVerification({
+  //           status: "unpaid",
+  //           message: "Stripe has not confirmed this payment yet.",
+  //         });
+  //         return;
+  //       }
 
-        setVerification({ status: "paid", ...result });
-      } catch (error) {
-        if (!active) return;
-        setVerification({
-          status: "error",
-          message:
-            error instanceof Error
-              ? error.message
-              : "Unable to verify this payment.",
-        });
-      }
-    };
+  //       setVerification({ status: "paid", ...result });
+  //     } catch (error) {
+  //       if (!active) return;
+  //       setVerification({
+  //         status: "error",
+  //         message:
+  //           error instanceof Error
+  //             ? error.message
+  //             : "Unable to verify this payment.",
+  //       });
+  //     }
+  //   };
 
-    verifyPayment();
-    return () => {
-      active = false;
-    };
-  }, [sessionId]);
+  //   verifyPayment();
+  //   return () => {
+  //     active = false;
+  //   };
+  // }, [sessionId]);
 
   const isPaid = verification.status === "paid";
   const amount =
